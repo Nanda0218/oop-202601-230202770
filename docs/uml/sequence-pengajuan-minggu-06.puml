@@ -18,7 +18,7 @@ deactivate Pinjam
 
 Pemohon -> Jadwal: ajukan(peminjaman)
 activate Jadwal
-Jadwal -> Jadwal: bentrok(peminjaman) [TODO]
+Jadwal -> Jadwal: bentrok(peminjaman)
 alt tidak bentrok (sukses; TODO)
   Jadwal -> Jadwal: tambah(peminjaman)
   note right

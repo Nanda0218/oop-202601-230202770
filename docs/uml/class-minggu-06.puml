@@ -1,5 +1,5 @@
 @startuml
-title Sistem Aset Pinjam — kelas domain dan kontrak inti (Minggu 6)
+title Sistem Aset Pinjam - kelas domain dan kontrak inti (Minggu 6)
 skinparam packageStyle rectangle
 hide empty members
 
@@ -148,8 +148,8 @@ PeminjamanDAO ..> Peminjaman
 
 note right of JadwalPeminjaman
   Tanda tangan metode mengikuti kode.
-  bentrok(), semuaUrutMulai(), perAset(), hapus(),
-  dan ajukan() masih TODO pada implementasi saat ini.
+  bentrok(), semuaUrutMulai(), perAset(), dan hapus()
+  sudah diimplementasikan. ajukan() masih TODO Minggu 9.
 end note
 note bottom of LayananDenda
   Implementasi strategi dan layanan masih TODO Minggu 10.
