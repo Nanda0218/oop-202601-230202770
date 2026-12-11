@@ -27,6 +27,13 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## Asumsi lain
 
+## A-09: status pengajuan pada kuota dan jadwal
+- Pertanyaan: Apakah DIAJUKAN dihitung dalam kuota laptop? Apakah DITOLAK/DIBATALKAN masih menempati jadwal?
+- Keputusan: DIAJUKAN tidak dihitung dalam kuota, sedangkan DISETUJUI dan DIPINJAM dihitung. DITOLAK dan DIBATALKAN tidak menempati jadwal; DIAJUKAN tetap menempati jadwal sampai diputuskan.
+- Alasan: Kuota hanya membatasi laptop yang sudah disetujui atau sedang dipinjam. Pengajuan yang belum diputuskan tetap perlu mencegah dua permintaan atas aset dan waktu yang sama; pengajuan yang ditolak atau dibatalkan tidak lagi memesan aset.
+- Dampak ke kode: `JadwalPeminjaman.ajukan` menghitung kuota aktif; `bentrok` mengabaikan status DITOLAK dan DIBATALKAN.
+- Tes yang membuktikan: `mahasiswa.KeputusanMinggu09Test.diajukanTidakMenghabiskanKuotaLaptop` dan `ditolakDanDibatalkanTidakMenempatiJadwal`.
+
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
 
 ## A-08: rumus denda progresif
