@@ -42,3 +42,10 @@ Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubah
 - Alasan: Rumus ini tidak lebih murah daripada denda flat, tidak menurun saat hari bertambah, dan menjadi dua kali denda flat pada hari ke-30.
 - Dampak ke kode: `DendaProgresif.hitung`.
 - Tes yang membuktikan: `Minggu05AbstraksiTest.dendaProgresifMemenuhiSyaratMinimal`.
+
+## A-10: pemetaan hierarki aset ke tabel
+- Pertanyaan: Bagaimana data tiga jenis aset dipetakan ke skema relasional?
+- Keputusan: Semua jenis aset disimpan di tabel `aset`; kolom atribut yang tidak berlaku untuk suatu jenis bernilai SQL `NULL`.
+- Alasan: Skema yang disediakan sudah mendukung pola ini dan satu baris tetap mewakili satu aset dengan kode unik.
+- Dampak ke kode: `JdbcAsetDAO` mengisi kolom sesuai subkelas dan membentuk kembali objek menggunakan `AsetFactory`.
+- Tes yang membuktikan: `Minggu11DaoTest.simpanLaluCariRuang`, `simpanLaluCariLaptop`, dan `semuaMengembalikanSemuaAset`.
